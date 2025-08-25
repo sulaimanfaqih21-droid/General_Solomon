@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Beranda</title>
+</head>
+<body>
+  <h1>Selamat datang, <%= user.username %></h1>
+  <nav>
+    <ul>
+      <li><a href="#">Data Kehadiran Bulanan</a></li>
+      <li><a href="#">Pengajuan Izin</a></li>
+      <li><a href="#">Kritik dan Saran</a></li>
+      <li><a href="#">Peringatan dan Pelanggaran</a></li>
+      <% if (user.role === 'Super Admin') { %>
+        <li><a href="#">Lokasi dan Foto Absensi</a></li>
+      <% } %>
+    </ul>
+  </nav>
+  <footer>
+    <a href="/absen">Absen Hari Ini</a>
+  </footer>
+  <p><a href="/logout">Logout</a></p>
+</body>
+</html>
