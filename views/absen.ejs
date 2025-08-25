@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Absen Hari Ini</title>
+  <script>
+    function setLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(pos) {
+          document.getElementById('lat').value = pos.coords.latitude;
+          document.getElementById('lng').value = pos.coords.longitude;
+        });
+      }
+    }
+    function showFields() {
+      var status = document.getElementById('status').value;
+      document.getElementById('presentFields').style.display = status === 'Hadir' ? 'block' : 'none';
+      document.getElementById('sickFields').style.display = status === 'Sakit' ? 'block' : 'none';
+      document.getElementById('leaveFields').style.display = status === 'Izin' ? 'block' : 'none';
+    }
+    window.onload = function() { setLocation(); showFields(); };
+  </script>
+</head>
+<body>
+  <h1>Absen Hari Ini</h1>
+  <form method="POST" action="/absen" enctype="multipart/form-data">
+    <input type="hidden" id="lat" name="lat">
+    <input type="hidden" id="lng" name="lng">
+    <label>Status:
+      <select name="status" id="status" onchange="showFields()">
+        <option value="Hadir">Hadir</option>
+        <option value="Sakit">Sakit</option>
+        <option value="Izin">Izin</option>
+      </select>
+    </label>
+    <div id="presentFields" style="display:none;">
+      <label>Foto: <input type="file" name="photo"></label>
+    </div>
+    <div id="sickFields" style="display:none;">
+      <label>Foto Surat Dokter: <input type="file" name="doctor_note"></label>
+      <label>Foto Diri: <input type="file" name="self_photo"></label>
+    </div>
+    <div id="leaveFields" style="display:none;">
+      <label>Alasan:
+        <select name="reason">
+          <option value="Izin Setengah Hari">Izin Setengah Hari</option>
+          <option value="Izin">Izin</option>
+          <option value="Cuti">Cuti</option>
+          <option value="Menikah">Menikah</option>
+          <option value="Pernikahan Keluarga">Pernikahan Keluarga</option>
+          <option value="Berduka">Berduka</option>
+        </select>
+      </label>
+      <label>Foto: <input type="file" name="photo"></label>
+    </div>
+    <button type="submit">Kirim</button>
+  </form>
+  <p><a href="/home">Kembali</a></p>
+</body>
+</html>

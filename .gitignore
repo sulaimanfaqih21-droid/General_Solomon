@@ -416,3 +416,8 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Attendance app
+uploads/*
+!uploads/.gitkeep
+
